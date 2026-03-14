@@ -1,0 +1,55 @@
+[package]
+name = "aws-cfn-parser"
+version = "0.1.0"
+description = "High-performance CloudFormation template parser"
+authors = ["Jayaram Mulupuru"]
+edition = "2021"
+
+[lib]
+name = "aws_cfn_parser"
+crate-type = ["lib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+anyhow = "1.0"
+thiserror = "2.0"
+walkdir = "2.5"
+regex = "1.10"
+yaml-rust2 = "0.9"
+
+# Optional for parallel processing
+rayon = { version = "1.10", optional = true }
+
+[features]
+default = []
+parallel = ["rayon"]
+
+[[bin]]
+name = "analyze-template"
+path = "src/bin/analyze_template.rs"
+
+[[bin]]
+name = "test-parser"
+path = "src/bin/test_parser.rs"
+
+[[bin]]
+name = "test-single"
+path = "src/bin/test_single.rs"
+
+[[bin]]
+name = "test-foreach"
+path = "src/bin/test_foreach.rs"
+
+[[bin]]
+name = "test-specific"
+path = "src/bin/test_specific.rs"
+
+[[bin]]
+name = "test-reputable"
+path = "src/bin/test_reputable_sources.rs"
+
+[[bin]]
+name = "organize-templates"
+path = "src/bin/organize_templates.rs"
